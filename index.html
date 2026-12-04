@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman &amp; Nasni — Nikah Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0f3d2e; --emerald-deep:#0a2a20;
+    --gold:#c9a24b; --gold-soft:#e3cb8e;
+    --ivory:#fbf6ec; --blush:#eadfc8; --ink:#1d2420;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--ivory); color:var(--ink); font-family:'Jost', sans-serif; font-weight:300; overflow-x:hidden; }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+  html.locked, html.locked body{ overflow:hidden; height:100%; }
+
+  .section{ padding:5.5rem 1.5rem; max-width:720px; margin:0 auto; text-align:center; }
+  h2.title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-style:italic; font-size:clamp(1.8rem,4.5vw,2.4rem); color:var(--emerald); margin-bottom:.6rem; }
+  p.lede{ color:#4a4f49; line-height:1.75; font-size:1.02rem; margin-top:.8rem; }
+  .arabic{ font-family:'Amiri',serif; }
+  .divider{ display:flex; align-items:center; justify-content:center; margin:1.4rem auto 0; width:120px; color:var(--gold); }
+  .divider svg{ width:100%; height:auto; }
+
+  /* ---------- COVER ---------- */
+  .cover{
+    position:fixed; inset:0; z-index:200; cursor:pointer;
+    display:flex; align-items:flex-end; justify-content:center;
+    background:linear-gradient(180deg, rgba(10,42,32,.15) 0%, rgba(10,42,32,.8) 78%, var(--emerald-deep) 100%),
+      center/cover no-repeat url('photos/cover.jpg'), var(--emerald-deep);
+    transition:opacity .9s ease, visibility 0s linear .9s;
+  }
+  .cover.cover-out{ opacity:0; visibility:hidden; pointer-events:none; }
+  .cover-copy{ position:relative; z-index:2; color:var(--ivory); text-align:center; padding:2.4rem 1.5rem calc(3.2rem + env(safe-area-inset-bottom,0px)); width:100%; }
+  .cover-copy .kicker{ color:var(--gold-soft); font-size:.95rem; letter-spacing:.04em; }
+  .cover-copy .names{ font-size:clamp(2.1rem,8vw,3rem); }
+  .cover-tap{ margin-top:1.6rem; display:inline-flex; align-items:center; gap:.6rem; border:1px solid rgba(201,162,75,.6); border-radius:999px; padding:.7rem 1.6rem; font-size:.85rem; letter-spacing:.08em; color:var(--gold-soft); background:rgba(10,42,32,.4); animation:tapPulse 2.4s ease-in-out infinite; }
+  @keyframes tapPulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+
+  /* ---------- HERO ---------- */
+  .hero{ min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;
+    background:radial-gradient(ellipse at 50% 20%, rgba(201,162,75,.15), transparent 60%), linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+    color:var(--ivory); padding:2rem 1.25rem; overflow:hidden; }
+  .motif{ position:absolute; top:50%; left:50%; width:min(140vw,900px); height:min(140vw,900px); transform:translate(-50%,-50%); opacity:.08; animation:spin 120s linear infinite; }
+  @keyframes spin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
+  .hero-inner{ position:relative; z-index:2; }
+  .hero-inner .reveal{ opacity:0; transform:translateY(14px); }
+  .hero-inner.ready .reveal{ animation:rise 1s cubic-bezier(.2,.7,.3,1) forwards; }
+  .reveal.d1{animation-delay:.1s;} .reveal.d2{animation-delay:.5s;} .reveal.d3{animation-delay:.9s;} .reveal.d4{animation-delay:1.3s;} .reveal.d5{animation-delay:1.7s;} .reveal.d6{animation-delay:2.1s;}
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .names{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(2.6rem,9vw,4.6rem); line-height:1.08; }
+  .amp{ display:block; font-style:italic; font-weight:400; color:var(--gold); font-size:.5em; margin:.15em 0; }
+  .tagline{ margin-top:1.1rem; font-size:1.1rem; color:var(--blush); letter-spacing:.02em; }
+  .datepill{ margin-top:1.6rem; display:inline-flex; gap:.6rem; align-items:center; border:1px solid rgba(201,162,75,.5); border-radius:999px; padding:.7rem 1.5rem; font-size:.95rem; color:var(--gold-soft); }
+  .datepill b{ color:var(--ivory); font-weight:500; }
+  .scrolldown-label{ margin-top:2.6rem; font-size:.75rem; letter-spacing:.1em; color:var(--gold-soft); opacity:.8; }
+  .scrolldown{ position:relative; margin:.6rem auto 0; width:1px; height:34px; background:rgba(227,203,142,.5); }
+  .scrolldown::after{ content:''; position:absolute; top:0; left:-3px; width:7px; height:7px; border-radius:50%; background:var(--gold); animation:drip 2s ease-in-out infinite; }
+  @keyframes drip{ 0%{top:0;opacity:1;} 90%{opacity:0;} 100%{top:30px;opacity:0;} }
+
+  /* ---------- BISMILLAH ---------- */
+  .bismillah-sec{ background:var(--blush); }
+  .bismillah-ar{ font-family:'Amiri',serif; font-size:clamp(1.8rem,5vw,2.4rem); color:var(--emerald); line-height:1.6; }
+  .bismillah-en{ margin-top:1rem; font-size:1.05rem; color:#52584f; line-height:1.9; }
+  .bismillah-en b{ color:var(--emerald); font-weight:500; }
+
+  /* ---------- INVITE / PARENTS ---------- */
+  .invite-lede{ max-width:46ch; margin:0 auto; }
+  .couple-row{ display:grid; gap:1.2rem; margin-top:2.4rem; }
+  @media (min-width:560px){ .couple-row{ grid-template-columns:1fr auto 1fr; align-items:center; } }
+  .couple-card h3{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.5rem; color:var(--emerald); }
+  .couple-card p{ font-size:.88rem; color:#6b7369; margin-top:.4rem; line-height:1.6; }
+  .couple-amp{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.6rem; color:var(--gold); }
+  .hijri-line{ margin-top:1.8rem; font-size:.85rem; color:#6b7369; }
+  .hijri-line .ar{ font-family:'Amiri',serif; font-size:1.05rem; color:var(--emerald); display:block; margin-bottom:.2rem; }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown-section{ position:relative; padding:6.5rem 1.5rem; text-align:center; overflow:hidden;
+    background:linear-gradient(180deg, rgba(10,42,32,.55) 0%, rgba(10,42,32,.35) 35%, rgba(10,42,32,.75) 100%), center/cover no-repeat url('photos/countdown-bg.jpg'), var(--emerald-deep);
+    color:var(--ivory); }
+  .countdown-section .title{ color:var(--ivory); }
+  .countdown-section .lede{ color:var(--blush); }
+  .countdown{ display:flex; gap:1.4rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+  .cbox{ min-width:76px; }
+  .cbox .box{ border:1px solid rgba(227,203,142,.45); background:rgba(10,42,32,.35); border-radius:4px; padding:.9rem .4rem; }
+  .cbox .num{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:2.4rem; color:var(--ivory); }
+  .cbox .lab{ font-size:.72rem; letter-spacing:.08em; color:var(--gold-soft); margin-top:.5rem; display:block; }
+  .inshallah{ margin-top:2.2rem; font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-soft); }
+  .btn{ font-family:'Jost',sans-serif; font-size:.92rem; letter-spacing:.02em; padding:.85rem 1.8rem; border-radius:999px; text-decoration:none; border:1px solid var(--emerald); color:var(--emerald); transition:background .25s ease,color .25s ease; background:none; cursor:pointer; display:inline-block; }
+  .btn.light{ border-color:rgba(201,162,75,.6); color:var(--gold-soft); }
+  .btn.light:hover{ background:var(--gold-soft); color:var(--emerald-deep); }
+  .btn.solid{ background:var(--emerald); color:var(--ivory); }
+  .btn:hover{ background:var(--emerald); color:var(--ivory); }
+  .savedate{ margin-top:1.8rem; }
+
+  /* ---------- NIKAH DETAILS ---------- */
+  .cards{ display:grid; gap:1.1rem; margin-top:2.2rem; text-align:left; }
+  .card{ background:var(--ivory); border:1px solid var(--blush); border-radius:4px; padding:1.3rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; }
+  .card .ico{ color:var(--gold); flex-shrink:0; margin-top:.15rem; font-size:1.2rem; }
+  .card h3{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.25rem; color:var(--emerald); }
+  .card p{ font-size:.92rem; color:#52584f; margin-top:.2rem; line-height:1.55; }
+  .card a.maplink{ color:var(--emerald); font-size:.85rem; display:inline-block; margin-top:.4rem; }
+  .cal-actions{ display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+
+  /* ---------- GALLERY (drag to spin) ---------- */
+  .gallery{ background:var(--emerald-deep); color:var(--ivory); }
+  .gallery .title{ color:var(--ivory); }
+  .gallery p.lede{ color:var(--blush); }
+  .ring-stage{ perspective:900px; height:260px; display:flex; align-items:center; justify-content:center; margin-top:2.4rem; cursor:grab; touch-action:pan-y; user-select:none; }
+  .ring-stage:active{ cursor:grabbing; }
+  .ring{ position:relative; width:160px; height:200px; transform-style:preserve-3d; }
+  .ring-card{ position:absolute; inset:0; width:160px; height:200px; border-radius:6px; overflow:hidden; background:linear-gradient(135deg,rgba(201,162,75,.18),rgba(201,162,75,.05)); border:1px dashed rgba(201,162,75,.5); display:flex; align-items:center; justify-content:center; backface-visibility:hidden; }
+  .ring-card img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  .ring-card .ph{ font-size:.72rem; color:var(--gold-soft); text-align:center; padding:0 .5rem; line-height:1.5; }
+  .hint{ margin-top:1rem; font-size:.78rem; letter-spacing:.06em; color:var(--gold-soft); opacity:.8; }
+
+  .lightbox{ position:fixed; inset:0; z-index:300; background:rgba(10,42,32,.92); display:none; align-items:center; justify-content:center; padding:2rem; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:min(90vw,480px); max-height:80vh; border-radius:6px; }
+  .lightbox-close{ position:absolute; top:1.4rem; right:1.4rem; color:var(--ivory); font-size:1.6rem; background:none; border:none; cursor:pointer; }
+
+  /* ---------- BLESS US ---------- */
+  .bless p.lede{ font-style:italic; font-size:1.1rem; max-width:40ch; margin:0 auto; }
+  .bless .names{ font-size:clamp(1.6rem,6vw,2.2rem); margin-top:1.6rem; color:var(--emerald); }
+  .bless .datestamp{ margin-top:.6rem; font-size:.95rem; color:#6b7369; letter-spacing:.08em; }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-actions{ display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:2.2rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:3rem 1.5rem 7rem; text-align:center; color:#6b7369; font-size:.8rem; }
+
+  /* ---------- SOUND TOGGLE ---------- */
+  .sound-toggle{ position:fixed; bottom:1.4rem; right:1.4rem; z-index:50; width:52px; height:52px; border-radius:50%; background:var(--emerald); border:1px solid var(--gold-soft); color:var(--ivory); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(10,42,32,.35); }
+  .sound-toggle .ring2{ position:absolute; inset:-6px; border-radius:50%; border:1px solid var(--gold); opacity:0; }
+  .sound-toggle.playing .ring2{ animation:pulse 1.8s ease-out infinite; }
+  @keyframes pulse{ 0%{opacity:.6;transform:scale(1);} 100%{opacity:0;transform:scale(1.35);} }
+  .sound-toggle svg{ width:20px; height:20px; }
+</style>
+</head>
+<body>
+
+  <!-- ============ COVER ============ -->
+  <div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap to open the invitation">
+    <div class="cover-copy">
+      <div class="kicker">You're invited to the Nikah of</div>
+      <h1 class="names">Aman<span class="amp">&amp;</span>Nasni</h1>
+      <div class="cover-tap">Tap to open ✦</div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <svg class="motif" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.4" color="#c9a24b">
+      <g><polygon points="100,10 123,68 185,68 135,105 155,165 100,128 45,165 65,105 15,68 77,68"/><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70"/></g>
+    </svg>
+    <div class="hero-inner" id="heroInner">
+      <h1 class="names reveal d1">Aman Faizal<span class="amp">&amp;</span>Nasni Nazar</h1>
+      <p class="tagline reveal d2">are getting married</p>
+      <div class="datepill reveal d3"><b>26 December 2026</b></div>
+      <div class="scrolldown-label reveal d4">SCROLL TO DISCOVER</div>
+      <div class="scrolldown reveal d5"></div>
+    </div>
+  </section>
+
+  <!-- ============ BISMILLAH ============ -->
+  <section class="section bismillah-sec">
+    <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="bismillah-en"><b>In the name of Allah</b><br>The Most Beneficent &amp; The Most Merciful</p>
+  </section>
+
+  <!-- ============ WE INVITE YOU ============ -->
+  <section class="section">
+    <h2 class="title">We invite you</h2>
+    <p class="lede invite-lede">We cordially invite your esteemed presence with family for our wedding</p>
+    <div class="couple-row">
+      <div class="couple-card">
+        <h3>Aman Faizal</h3>
+        <p>S/O Mr. [Father's Name] &amp; Mrs. [Mother's Name]</p>
+      </div>
+      <div class="couple-amp">&amp;</div>
+      <div class="couple-card">
+        <h3>Nasni Nazar</h3>
+        <p>D/O Mr. [Father's Name] &amp; Mrs. [Mother's Name]</p>
+      </div>
+    </div>
+    <div class="hijri-line">
+      <span class="ar">السبت، ١٧ رجب ١٤٤٨ هـ</span>
+      26 Dec 2026 · Saturday &nbsp;·&nbsp; 17 Rajab, Hijri 1448
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="countdown-section">
+    <h2 class="title">Counting down</h2>
+    <p class="lede">Until Forever Begins</p>
+    <div class="countdown" id="countdown">
+      <div class="cbox"><div class="box"><div class="num" id="d">00</div></div><span class="lab">DAYS</span></div>
+      <div class="cbox"><div class="box"><div class="num" id="h">00</div></div><span class="lab">HOURS</span></div>
+      <div class="cbox"><div class="box"><div class="num" id="m">00</div></div><span class="lab">MINUTES</span></div>
+      <div class="cbox"><div class="box"><div class="num" id="s">00</div></div><span class="lab">SECONDS</span></div>
+    </div>
+    <div class="inshallah">In Sha Allah</div>
+    <div class="savedate"><button class="btn light" id="saveDateBtn">Save our date</button></div>
+  </section>
+
+  <!-- ============ THE NIKAH ============ -->
+  <section class="section">
+    <h2 class="title">The Nikah</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="ico">🕌</div>
+        <div><h3>Date</h3><p>Saturday, 26 December 2026<br><span class="arabic">١٧ رجب ١٤٤٨ هـ</span> · 17 Rajab, Hijri 1448</p></div>
+      </div>
+      <div class="card">
+        <div class="ico">🕋</div>
+        <div><h3>Nikah</h3><p>Time to be confirmed — add it here once finalised.</p></div>
+      </div>
+      <div class="card">
+        <div class="ico">📍</div>
+        <div><h3>Venue</h3><p id="venueText">[Venue Name]<br>[Street / Area], [Emirate], United Arab Emirates</p>
+        <a class="maplink" id="mapLink" href="#" target="_blank" rel="noopener">View location →</a></div>
+      </div>
+    </div>
+    <div class="cal-actions">
+      <button class="btn solid" id="addCalGoogle">Add to Google Calendar</button>
+      <button class="btn" id="addCalIcs">Download .ics</button>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery">
+    <h2 class="title">A little of us</h2>
+    <p class="lede">Replace each card below with your own photo</p>
+    <div class="ring-stage" id="ringStage">
+      <div class="ring" id="ring">
+        <div class="ring-card" style="--i:0" data-src="photos/photo-1.jpg"><div class="ph">photos/photo-1.jpg</div></div>
+        <div class="ring-card" style="--i:1" data-src="photos/photo-2.jpg"><div class="ph">photos/photo-2.jpg</div></div>
+        <div class="ring-card" style="--i:2" data-src="photos/photo-3.jpg"><div class="ph">photos/photo-3.jpg</div></div>
+        <div class="ring-card" style="--i:3" data-src="photos/photo-4.jpg"><div class="ph">photos/photo-4.jpg</div></div>
+        <div class="ring-card" style="--i:4" data-src="photos/photo-5.jpg"><div class="ph">photos/photo-5.jpg</div></div>
+        <div class="ring-card" style="--i:5" data-src="photos/photo-6.jpg"><div class="ph">photos/photo-6.jpg</div></div>
+      </div>
+    </div>
+    <div class="hint">drag to spin · tap to view</div>
+  </section>
+
+  <div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button><img id="lightboxImg" src="" alt=""></div>
+
+  <!-- ============ BLESS US ============ -->
+  <section class="section bless">
+    <h2 class="title">Bless us</h2>
+    <p class="lede">Your presence is truly the best gift we could ask for.</p>
+    <div class="names">Aman <span class="amp" style="display:inline;">&amp;</span> Nasni</div>
+    <div class="datestamp">26 · 12 · 2026</div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="section">
+    <h2 class="title">Kindly RSVP</h2>
+    <p class="lede">Let us know if we can expect you.</p>
+    <div class="rsvp-actions">
+      <a class="btn solid" href="https://wa.me/971500000000?text=Assalamu%20alaikum!%20I'd%20love%20to%20confirm%20my%20attendance%20at%20Aman%20%26%20Nasni's%20Nikah." target="_blank" rel="noopener">RSVP on WhatsApp</a>
+      <a class="btn" href="mailto:youremail@example.com?subject=Nikah%20RSVP&body=Assalamu%20alaikum%2C%20I%20would%20love%20to%20attend.">RSVP by Email</a>
+    </div>
+  </section>
+
+  <footer>Made with love by Aman &amp; Nasni</footer>
+
+  <!-- ============ SOUND TOGGLE ============ -->
+  <button class="sound-toggle" id="soundBtn" aria-label="Toggle background music">
+    <div class="ring2"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M19 7a8 8 0 0 1 0 10M15.5 9.5a4 4 0 0 1 0 5"/></svg>
+  </button>
+  <div id="ytPlayer" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+  // ---- Background music (streamed via YouTube's own embeddable player) ----
+  const YT_VIDEO_ID = 'wbC2MnCT6dM';
+  let ytPlayer, ytReady = false;
+  window.onYouTubeIframeAPIReady = function(){
+    ytPlayer = new YT.Player('ytPlayer', {
+      videoId: YT_VIDEO_ID,
+      playerVars:{ autoplay:1, mute:1, loop:1, playlist:YT_VIDEO_ID, controls:0, playsinline:1 },
+      events:{ onReady:(e)=>{ ytReady = true; e.target.playVideo(); } }
+    });
+  };
+  function startMuted(){ if(ytReady) ytPlayer.playVideo(); }
+  function unmuteAndPlay(){ if(!ytReady) return; ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); }
+
+  // ---- Cover: tap to open ----
+  const cover = document.getElementById('cover');
+  function openInvitation(){
+    cover.classList.add('cover-out');
+    document.documentElement.classList.remove('locked');
+    document.getElementById('heroInner').classList.add('ready');
+    startMuted();
+    cover.removeEventListener('click', openInvitation);
+  }
+  cover.addEventListener('click', openInvitation);
+  cover.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openInvitation(); } });
+
+  // ---- Countdown to 26 Dec 2026, Gulf Standard Time ----
+  const target = new Date("2026-12-26T00:00:00+04:00").getTime();
+  function tick(){
+    const diff = target - Date.now();
+    const el=(id,v)=>document.getElementById(id).textContent=String(Math.max(v,0)).padStart(2,'0');
+    if(diff<=0){ el('d',0); el('h',0); el('m',0); el('s',0); return; }
+    el('d', Math.floor(diff/86400000));
+    el('h', Math.floor(diff/3600000)%24);
+    el('m', Math.floor(diff/60000)%60);
+    el('s', Math.floor(diff/1000)%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
+  const VENUE_QUERY = "[Venue Name], [Area], United Arab Emirates";
+  document.getElementById('mapLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE_QUERY);
+
+  // ---- Add to calendar (edit NIKAH_START / NIKAH_END for the real time) ----
+  const NIKAH_START = new Date("2026-12-26T16:30:00+04:00"); // placeholder 4:30 PM Gulf time
+  const NIKAH_END   = new Date("2026-12-26T19:00:00+04:00");
+  function fmtUTC(d){ return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'; }
+  document.getElementById('addCalGoogle').addEventListener('click', ()=>{
+    const url = "https://www.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent("Aman & Nasni's Nikah")
+      + "&dates=" + fmtUTC(NIKAH_START) + "/" + fmtUTC(NIKAH_END)
+      + "&details=" + encodeURIComponent("We'd love for you to join us for our Nikah.")
+      + "&location=" + encodeURIComponent(VENUE_QUERY);
+    window.open(url, '_blank');
+  });
+  document.getElementById('addCalIcs').addEventListener('click', ()=>{
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",
+      "SUMMARY:Aman & Nasni's Nikah",
+      "DTSTART:"+fmtUTC(NIKAH_START), "DTEND:"+fmtUTC(NIKAH_END),
+      "LOCATION:"+VENUE_QUERY,
+      "DESCRIPTION:We'd love for you to join us for our Nikah.",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const blob = new Blob([ics], {type:"text/calendar"});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = "aman-nasni-nikah.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('saveDateBtn').addEventListener('click', ()=>{
+    document.querySelector('.cal-actions').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // ---- Gallery: drag to spin, tap to view ----
+  const ring = document.getElementById('ring');
+  const stage = document.getElementById('ringStage');
+  const cards = document.querySelectorAll('.ring-card');
+  cards.forEach(c=>{
+    const src = c.dataset.src;
+    const img = new Image();
+    img.onload = ()=>{ c.innerHTML = ''; const im = document.createElement('img'); im.src = src; c.appendChild(im); };
+    img.onerror = ()=>{}; // keep placeholder label if the photo isn't added yet
+    img.src = src;
+  });
+  let angle = 0, startX = 0, dragging = false, moved = false;
+  const RADIUS = 230;
+  function layout(){
+    cards.forEach(c=>{
+      const i = parseInt(c.style.getPropertyValue('--i'));
+      c.style.transform = `rotateY(${i*60}deg) translateZ(${RADIUS}px)`;
+    });
+    ring.style.transform = `rotateY(${angle}deg)`;
+  }
+  layout();
+  function dragStart(x){ dragging = true; moved = false; startX = x; }
+  function dragMove(x){ if(!dragging) return; const dx = x-startX; if(Math.abs(dx)>4) moved = true; angle += dx*0.4; startX = x; layout(); }
+  function dragEnd(e, card){ dragging = false; if(!moved && card){ const src = card.dataset.src; const lb = document.getElementById('lightbox'); document.getElementById('lightboxImg').src = src; lb.classList.add('open'); } }
+  stage.addEventListener('pointerdown', (e)=>{ dragStart(e.clientX); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e)=>{ dragMove(e.clientX); });
+  stage.addEventListener('pointerup', (e)=>{ const card = e.target.closest('.ring-card'); dragEnd(e, card); });
+  document.getElementById('lightboxClose').addEventListener('click', ()=>document.getElementById('lightbox').classList.remove('open'));
+  document.getElementById('lightbox').addEventListener('click', (e)=>{ if(e.target.id==='lightbox') e.currentTarget.classList.remove('open'); });
+
+  // ---- Sound toggle ----
+  const btn = document.getElementById('soundBtn');
+  let soundOn = false;
+  btn.addEventListener('click', ()=>{
+    soundOn = !soundOn;
+    if(soundOn){ unmuteAndPlay(); btn.classList.add('playing'); }
+    else if(ytReady){ ytPlayer.mute(); btn.classList.remove('playing'); }
+  });
+</script>
+</body>
+</html>
