@@ -176,16 +176,16 @@
   <!-- ============ WE INVITE YOU ============ -->
   <section class="section">
     <h2 class="title">We invite you</h2>
-    <p class="lede invite-lede">We cordially invite your esteemed presence with family for our wedding</p>
+    <p class="lede invite-lede">We cordially invite your esteemed presence with family for our Nikah</p>
     <div class="couple-row">
       <div class="couple-card">
         <h3>Aman Faizal</h3>
-        <p>S/O Mr. [Father's Name] &amp; Mrs. [Mother's Name]</p>
+        <p>S/O Mr. &amp; Mrs. Faizal</p>
       </div>
       <div class="couple-amp">&amp;</div>
       <div class="couple-card">
         <h3>Nasni Nazar</h3>
-        <p>D/O Mr. [Father's Name] &amp; Mrs. [Mother's Name]</p>
+        <p>D/O Mr. &amp; Mrs. Nazar</p>
       </div>
     </div>
     <div class="hijri-line">
@@ -218,11 +218,11 @@
       </div>
       <div class="card">
         <div class="ico">🕋</div>
-        <div><h3>Nikah</h3><p>Time to be confirmed — add it here once finalised.</p></div>
+        <div><h3>Nikah</h3><p>(To be confirmed)</p></div>
       </div>
       <div class="card">
         <div class="ico">📍</div>
-        <div><h3>Venue</h3><p id="venueText">[Venue Name]<br>[Street / Area], [Emirate], United Arab Emirates</p>
+        <div><h3>Venue</h3><p id="venueText">Dubai (To be confirmed)</p>
         <a class="maplink" id="mapLink" href="#" target="_blank" rel="noopener">View location →</a></div>
       </div>
     </div>
@@ -282,16 +282,20 @@
 <script>
   // ---- Background music (streamed via YouTube's own embeddable player) ----
   const YT_VIDEO_ID = 'wbC2MnCT6dM';
-  let ytPlayer, ytReady = false;
+  let ytPlayer, ytReady = false, wantsSound = false;
   window.onYouTubeIframeAPIReady = function(){
     ytPlayer = new YT.Player('ytPlayer', {
       videoId: YT_VIDEO_ID,
       playerVars:{ autoplay:1, mute:1, loop:1, playlist:YT_VIDEO_ID, controls:0, playsinline:1 },
-      events:{ onReady:(e)=>{ ytReady = true; e.target.playVideo(); } }
+      events:{ onReady:(e)=>{ ytReady = true; e.target.playVideo(); if(wantsSound) unmuteAndPlay(); } }
     });
   };
   function startMuted(){ if(ytReady) ytPlayer.playVideo(); }
-  function unmuteAndPlay(){ if(!ytReady) return; ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); }
+  function unmuteAndPlay(){
+    wantsSound = true;
+    if(!ytReady) return; // will auto-run once onReady fires, since wantsSound is now true
+    ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo();
+  }
 
   // ---- Cover: tap to open ----
   const cover = document.getElementById('cover');
@@ -299,7 +303,10 @@
     cover.classList.add('cover-out');
     document.documentElement.classList.remove('locked');
     document.getElementById('heroInner').classList.add('ready');
-    startMuted();
+    // The tap itself is a user gesture, so sound is allowed to start here directly.
+    soundOn = true;
+    unmuteAndPlay();
+    document.getElementById('soundBtn').classList.add('playing');
     cover.removeEventListener('click', openInvitation);
   }
   cover.addEventListener('click', openInvitation);
@@ -319,7 +326,7 @@
   tick(); setInterval(tick,1000);
 
   // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
-  const VENUE_QUERY = "[Venue Name], [Area], United Arab Emirates";
+  const VENUE_QUERY = "Dubai, United Arab Emirates";
   document.getElementById('mapLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE_QUERY);
 
   // ---- Add to calendar (edit NIKAH_START / NIKAH_END for the real time) ----
