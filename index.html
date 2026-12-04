@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="locked">
 <head>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman &amp; Nasni — Nikah Invitation</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -244,6 +244,7 @@
   <!-- ============ GALLERY ============ -->
   <section class="section gallery">
     <h2 class="title">A little of us</h2>
+    <p class="lede">Replace each card below with your own photo</p>
     <div class="ring-stage" id="ringStage">
       <div class="ring" id="ring">
         <div class="ring-card" style="--i:0" data-src="photos/photo-1.jpg"><div class="ph">photos/photo-1.jpg</div></div>
@@ -252,7 +253,7 @@
         <div class="ring-card" style="--i:3" data-src="photos/photo-4.jpg"><div class="ph">photos/photo-4.jpg</div></div>
         <div class="ring-card" style="--i:4" data-src="photos/photo-5.jpg"><div class="ph">photos/photo-5.jpg</div></div>
         <div class="ring-card" style="--i:5" data-src="photos/photo-6.jpg"><div class="ph">photos/photo-6.jpg</div></div>
-        <div class="ring-card" style="--i:5" data-src="photos/photo-7.jpg"><div class="ph">photos/photo-7.jpg</div></div>
+        <div class="ring-card" style="--i:6" data-src="photos/photo-7.jpg"><div class="ph">photos/photo-7.jpg</div></div>
       </div>
     </div>
     <div class="hint">drag to spin · tap to view</div>
@@ -274,7 +275,7 @@
     <p class="lede">Let us know if we can expect you.</p>
     <div class="rsvp-actions">
       <a class="btn solid" href="https://wa.me/971554084959?text=Assalamu%20alaikum!%20I'd%20love%20to%20confirm%20my%20attendance%20at%20Aman%20%26%20Nasni's%20Nikah." target="_blank" rel="noopener">RSVP on WhatsApp</a>
-      <a class="btn" href="mailto:amanfaizal@outlook.com.com?subject=Nikah%20RSVP&body=Assalamu%20alaikum%2C%20I%20would%20love%20to%20attend.">RSVP by Email</a>
+      <a class="btn" href="mailto:amanfaizal@outlook.com?subject=Nikah%20RSVP&body=Assalamu%20alaikum%2C%20I%20would%20love%20to%20attend.">RSVP by Email</a>
     </div>
   </section>
 
@@ -378,29 +379,66 @@
     img.src = src;
   });
   let angle = 0, startX = 0, dragging = false, moved = false;
+  let velocity = 0, lastMoveTime = 0, lastMoveX = 0;
   const RADIUS = 230;
-  const AUTO_SPEED = 0.06; // degrees per frame — slow, continuous drift
+  const AUTO_SPEED = 0.06;   // degrees per frame — slow ambient drift once everything settles
+  const FRICTION = 0.95;     // how quickly a flick decays each frame (closer to 1 = glides longer)
+  const MIN_VELOCITY = 0.02; // below this, we consider the flick "finished" and ease back to ambient drift
+  const STEP = 360 / cards.length; // spaces every card evenly around the ring, however many there are
   function layout(){
     cards.forEach(c=>{
       const i = parseInt(c.style.getPropertyValue('--i'));
-      c.style.transform = `rotateY(${i*60}deg) translateZ(${RADIUS}px)`;
+      c.style.transform = `rotateY(${i*STEP}deg) translateZ(${RADIUS}px)`;
     });
     ring.style.transform = `rotateY(${angle}deg)`;
   }
   layout();
-  function dragStart(x){ dragging = true; moved = false; startX = x; }
-  function dragMove(x){ if(!dragging) return; const dx = x-startX; if(Math.abs(dx)>4) moved = true; angle += dx*0.4; startX = x; layout(); }
-  function dragEnd(e, card){ dragging = false; if(!moved && card){ const src = card.dataset.src; const lb = document.getElementById('lightbox'); document.getElementById('lightboxImg').src = src; lb.classList.add('open'); } }
+  function dragStart(x){
+    dragging = true; moved = false; startX = x;
+    velocity = 0; lastMoveX = x; lastMoveTime = performance.now();
+  }
+  function dragMove(x){
+    if(!dragging) return;
+    const dx = x - startX;
+    if(Math.abs(dx) > 4) moved = true;
+    angle += dx * 0.4;
+    startX = x;
+    // Track real-world speed (degrees per ms) so a fast flick keeps spinning faster afterwards
+    const now = performance.now();
+    const dt = Math.max(now - lastMoveTime, 1);
+    velocity = ((x - lastMoveX) * 0.4) / dt * 16.67; // normalised to "degrees per frame" at 60fps
+    lastMoveX = x; lastMoveTime = now;
+    layout();
+  }
+  function dragEnd(e, card){
+    dragging = false;
+    if(!moved && card){
+      const src = card.dataset.src;
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = src;
+      lb.classList.add('open');
+      velocity = 0; // a tap, not a flick — don't send it spinning
+    }
+  }
   stage.addEventListener('pointerdown', (e)=>{ dragStart(e.clientX); stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', (e)=>{ dragMove(e.clientX); });
   stage.addEventListener('pointerup', (e)=>{ const card = e.target.closest('.ring-card'); dragEnd(e, card); });
 
-  // Slow auto-rotation whenever nobody is actively dragging it
+  // Momentum when released (speed carries over and decays), easing into a slow
+  // ambient drift once the flick has settled — like a realistic scroll wheel.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduceMotion){
-    (function autoSpin(){
-      if(!dragging){ angle += AUTO_SPEED; layout(); }
-      requestAnimationFrame(autoSpin);
+    (function spinLoop(){
+      if(!dragging){
+        if(Math.abs(velocity) > MIN_VELOCITY){
+          angle += velocity;
+          velocity *= FRICTION;
+        } else {
+          angle += AUTO_SPEED;
+        }
+        layout();
+      }
+      requestAnimationFrame(spinLoop);
     })();
   }
   document.getElementById('lightboxClose').addEventListener('click', ()=>document.getElementById('lightbox').classList.remove('open'));
