@@ -30,9 +30,17 @@
   .cover{
     position:fixed; inset:0; z-index:200; cursor:pointer;
     display:flex; align-items:flex-end; justify-content:center;
-    background:linear-gradient(180deg, rgba(10,42,32,.15) 0%, rgba(10,42,32,.8) 78%, var(--emerald-deep) 100%),
-      center/cover no-repeat url('photos/cover.jpg'), var(--emerald-deep);
+    background-color:var(--emerald-deep);
+    background-image:linear-gradient(180deg, rgba(10,42,32,.15) 0%, rgba(10,42,32,.8) 78%, var(--emerald-deep) 100%), url('photos/cover.jpg');
+    background-position:0 0, center;
+    background-size:auto, cover;
+    background-repeat:no-repeat, no-repeat;
     transition:opacity .9s ease, visibility 0s linear .9s;
+  }
+  @media (min-width:768px){
+    /* On wide/landscape screens a portrait photo gets cropped around its middle by default;
+       anchoring to the top keeps faces in frame instead. Phone view is untouched. */
+    .cover{ background-position:0 0, center top; }
   }
   .cover.cover-out{ opacity:0; visibility:hidden; pointer-events:none; }
   .cover-copy{ position:relative; z-index:2; color:var(--ivory); text-align:center; padding:2.4rem 1.5rem calc(3.2rem + env(safe-area-inset-bottom,0px)); width:100%; }
@@ -265,7 +273,7 @@
     <p class="lede">Let us know if we can expect you.</p>
     <div class="rsvp-actions">
       <a class="btn solid" href="https://wa.me/971554084959?text=Assalamu%20alaikum!%20I'd%20love%20to%20confirm%20my%20attendance%20at%20Aman%20%26%20Nasni's%20Nikah." target="_blank" rel="noopener">RSVP on WhatsApp</a>
-      <a class="btn" href="mailto:amanfaizal@outlook.com?subject=Nikah%20RSVP&body=Assalamu%20alaikum%2C%20I%20would%20love%20to%20attend.">RSVP by Email</a>
+      <a class="btn" href="mailto:amanfaizal@outlook.com.com?subject=Nikah%20RSVP&body=Assalamu%20alaikum%2C%20I%20would%20love%20to%20attend.">RSVP by Email</a>
     </div>
   </section>
 
@@ -370,6 +378,7 @@
   });
   let angle = 0, startX = 0, dragging = false, moved = false;
   const RADIUS = 230;
+  const AUTO_SPEED = 0.06; // degrees per frame — slow, continuous drift
   function layout(){
     cards.forEach(c=>{
       const i = parseInt(c.style.getPropertyValue('--i'));
@@ -384,6 +393,15 @@
   stage.addEventListener('pointerdown', (e)=>{ dragStart(e.clientX); stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', (e)=>{ dragMove(e.clientX); });
   stage.addEventListener('pointerup', (e)=>{ const card = e.target.closest('.ring-card'); dragEnd(e, card); });
+
+  // Slow auto-rotation whenever nobody is actively dragging it
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    (function autoSpin(){
+      if(!dragging){ angle += AUTO_SPEED; layout(); }
+      requestAnimationFrame(autoSpin);
+    })();
+  }
   document.getElementById('lightboxClose').addEventListener('click', ()=>document.getElementById('lightbox').classList.remove('open'));
   document.getElementById('lightbox').addEventListener('click', (e)=>{ if(e.target.id==='lightbox') e.currentTarget.classList.remove('open'); });
 
