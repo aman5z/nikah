@@ -392,6 +392,7 @@
     ring.style.transform = `rotateY(${angle}deg)`;
   }
   layout();
+  let downCard = null;
   function dragStart(x){
     dragging = true; moved = false; startX = x;
     velocity = 0; lastMoveX = x; lastMoveTime = performance.now();
@@ -419,9 +420,16 @@
       velocity = 0; // a tap, not a flick — don't send it spinning
     }
   }
-  stage.addEventListener('pointerdown', (e)=>{ dragStart(e.clientX); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointerdown', (e)=>{
+    // Grab which card (if any) was actually under the finger/cursor right now —
+    // once setPointerCapture runs below, every later event reports its target
+    // as the stage itself, so this is the only moment we can reliably detect it.
+    downCard = e.target.closest('.ring-card');
+    dragStart(e.clientX);
+    stage.setPointerCapture(e.pointerId);
+  });
   stage.addEventListener('pointermove', (e)=>{ dragMove(e.clientX); });
-  stage.addEventListener('pointerup', (e)=>{ const card = e.target.closest('.ring-card'); dragEnd(e, card); });
+  stage.addEventListener('pointerup', (e)=>{ dragEnd(e, downCard); });
 
   // Momentum when released (speed carries over and decays), easing into a slow
   // ambient drift once the flick has settled — like a realistic scroll wheel.
