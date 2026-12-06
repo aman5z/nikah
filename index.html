@@ -149,6 +149,37 @@
   .sound-toggle.playing .ring2{ animation:pulse 1.8s ease-out infinite; }
   @keyframes pulse{ 0%{opacity:.6;transform:scale(1);} 100%{opacity:0;transform:scale(1.35);} }
   .sound-toggle svg{ width:20px; height:20px; }
+
+  /* ---------- SCROLL REVEAL (each section, as you scroll to it) ---------- */
+  .scroll-reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease; }
+  .scroll-reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .scroll-reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* ---------- FALLING PETALS (brief celebration right after opening) ---------- */
+  .petals{ position:fixed; inset:0; pointer-events:none; z-index:150; overflow:hidden; }
+  .petal{ position:absolute; top:-24px; width:16px; height:16px; opacity:.8; animation:fall linear forwards; }
+  .petal svg{ width:100%; height:100%; display:block; }
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(540deg); } }
+
+  /* ---------- AMBIENT SPARKLES (continuous, subtle) ---------- */
+  .sparkles{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .sparkle{ position:absolute; width:3px; height:3px; border-radius:50%; background:var(--gold); opacity:0; animation:twinkle ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{ opacity:0; transform:scale(.6); } 50%{ opacity:.85; transform:scale(1.4); } }
+  @media (prefers-reduced-motion: reduce){ .sparkle{ display:none; } }
+
+  /* ---------- SLIDESHOW LIGHTBOX ---------- */
+  .lightbox-nav{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(251,246,236,.12); border:1px solid rgba(227,203,142,.4); color:var(--ivory); width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.3rem; }
+  .lightbox-nav.prev{ left:1rem; } .lightbox-nav.next{ right:1rem; }
+  .lightbox-nav:hover{ background:rgba(201,162,75,.3); }
+
+  /* ---------- BISMILLAH WORD-BY-WORD REVEAL ---------- */
+  .bismillah-ar .bw{ display:inline-block; opacity:0; transform:translateY(8px); transition:opacity .6s ease, transform .6s ease; }
+  .bismillah-ar .bw:nth-child(1){ transition-delay:.05s; }
+  .bismillah-ar .bw:nth-child(2){ transition-delay:.3s; }
+  .bismillah-ar .bw:nth-child(3){ transition-delay:.55s; }
+  .bismillah-ar .bw:nth-child(4){ transition-delay:.8s; }
+  .bismillah-sec.in .bismillah-ar .bw{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .bismillah-ar .bw{ opacity:1; transform:none; } }
 </style>
 </head>
 <body>
@@ -161,6 +192,9 @@
       <div class="cover-tap">Tap to open ✦</div>
     </div>
   </div>
+
+  <div class="petals" id="petals"></div>
+  <div class="sparkles" id="sparkles"></div>
 
   <!-- ============ HERO ============ -->
   <section class="hero">
@@ -177,13 +211,13 @@
   </section>
 
   <!-- ============ BISMILLAH ============ -->
-  <section class="section bismillah-sec">
-    <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <section class="section bismillah-sec scroll-reveal">
+    <div class="bismillah-ar"><span class="bw">بِسْمِ</span> <span class="bw">اللَّهِ</span> <span class="bw">الرَّحْمَٰنِ</span> <span class="bw">الرَّحِيمِ</span></div>
     <p class="bismillah-en"><b>In the name of Allah</b><br>The Most Beneficent &amp; The Most Merciful</p>
   </section>
 
   <!-- ============ WE INVITE YOU ============ -->
-  <section class="section">
+  <section class="section scroll-reveal">
     <h2 class="title">We invite you</h2>
     <p class="lede invite-lede">We cordially invite your esteemed presence with family for our Nikah</p>
     <div class="couple-row">
@@ -204,7 +238,7 @@
   </section>
 
   <!-- ============ COUNTDOWN ============ -->
-  <section class="countdown-section">
+  <section class="countdown-section scroll-reveal">
     <h2 class="title">Counting down</h2>
     <p class="lede">Until Forever Begins</p>
     <div class="countdown" id="countdown">
@@ -218,7 +252,7 @@
   </section>
 
   <!-- ============ THE NIKAH ============ -->
-  <section class="section">
+  <section class="section scroll-reveal">
     <h2 class="title">The Nikah</h2>
     <div class="cards">
       <div class="card">
@@ -234,6 +268,10 @@
         <div><h3>Venue</h3><p id="venueText">Dubai (To be confirmed)</p>
         <a class="maplink" id="mapLink" href="#" target="_blank" rel="noopener">View location →</a></div>
       </div>
+      <div class="card">
+        <div class="ico">🍽️</div>
+        <div><h3>Walima (Reception)</h3><p>Date &amp; time: (To be confirmed)<br>Venue: Dubai (To be confirmed)</p></div>
+      </div>
     </div>
     <div class="cal-actions">
       <button class="btn solid" id="addCalGoogle">Add to Google Calendar</button>
@@ -242,8 +280,9 @@
   </section>
 
   <!-- ============ GALLERY ============ -->
-  <section class="section gallery">
+  <section class="section gallery scroll-reveal">
     <h2 class="title">A little of us</h2>
+    <p class="lede">Replace each card below with your own photo</p>
     <div class="ring-stage" id="ringStage">
       <div class="ring" id="ring">
         <div class="ring-card" style="--i:0" data-src="photos/photo-1.jpg"><div class="ph">photos/photo-1.jpg</div></div>
@@ -258,10 +297,15 @@
     <div class="hint">drag to spin · tap to view</div>
   </section>
 
-  <div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button><img id="lightboxImg" src="" alt=""></div>
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">›</button>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  </div>
 
   <!-- ============ BLESS US ============ -->
-  <section class="section bless">
+  <section class="section bless scroll-reveal">
     <h2 class="title">Bless us</h2>
     <p class="lede">Your presence is truly the best gift we could ask for.</p>
     <div class="names">Aman <span class="amp" style="display:inline;">&amp;</span> Nasni</div>
@@ -269,13 +313,20 @@
   </section>
 
   <!-- ============ RSVP ============ -->
-  <section class="section">
+  <section class="section scroll-reveal">
     <h2 class="title">Kindly RSVP</h2>
     <p class="lede">Let us know if we can expect you.</p>
     <div class="rsvp-actions">
       <a class="btn solid" href="https://wa.me/971554084959?text=Assalamu%20alaikum!%20I'd%20love%20to%20confirm%20my%20attendance%20at%20Aman%20%26%20Nasni's%20Nikah." target="_blank" rel="noopener">RSVP on WhatsApp</a>
       <a class="btn" href="mailto:amanfaizal@outlook.com?subject=Nikah%20RSVP&body=Assalamu%20alaikum%2C%20I%20would%20love%20to%20attend.">RSVP by Email</a>
     </div>
+  </section>
+
+  <!-- ============ QR CODE ============ -->
+  <section class="section scroll-reveal">
+    <h2 class="title">Share this invitation</h2>
+    <p class="lede">Scan to open this page on another phone</p>
+    <div id="qrcode" style="display:inline-block; margin-top:1.6rem; padding:1rem; background:var(--ivory); border:1px solid var(--blush); border-radius:8px;"></div>
   </section>
 
   <footer>Made with love by Aman &amp; Nasni</footer>
@@ -287,6 +338,7 @@
   </button>
   <div id="ytPlayer" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;"></div>
   <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
   // ---- Background music (streamed via YouTube's own embeddable player) ----
@@ -317,7 +369,55 @@
     unmuteAndPlay();
     document.getElementById('soundBtn').classList.add('playing');
     cover.removeEventListener('click', openInvitation);
+    setTimeout(fallPetals, 500); // let the cover start fading before the petals begin
   }
+
+  // ---- Falling flower petals (a brief moment right after opening) ----
+  const reduceMotionPref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FLOWER_SVG = '<svg viewBox="0 0 20 20"><g fill="currentColor"><ellipse cx="10" cy="4.5" rx="3" ry="5"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(72 10 10)"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(144 10 10)"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(216 10 10)"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(288 10 10)"/><circle cx="10" cy="10" r="2" fill="#8a6a22"/></g></svg>';
+  function fallPetals(){
+    if(reduceMotionPref) return;
+    const box = document.getElementById('petals');
+    for(let i=0;i<20;i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.color = Math.random() > 0.5 ? 'var(--gold-soft)' : 'var(--gold)';
+      p.innerHTML = FLOWER_SVG;
+      p.style.left = Math.random()*100 + 'vw';
+      const size = 12 + Math.random()*10;
+      p.style.width = size+'px'; p.style.height = size+'px';
+      p.style.animationDuration = (6+Math.random()*6) + 's';
+      p.style.animationDelay = (Math.random()*1.2) + 's';
+      p.style.opacity = 0.45 + Math.random()*0.4;
+      box.appendChild(p);
+      setTimeout(()=>p.remove(), 14000);
+    }
+  }
+
+  // ---- Ambient sparkles (continuous, throughout the page) ----
+  if(!reduceMotionPref){
+    const sparkleBox = document.getElementById('sparkles');
+    for(let i=0;i<16;i++){
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = Math.random()*100 + 'vh';
+      s.style.animationDuration = (2.5+Math.random()*3) + 's';
+      s.style.animationDelay = (Math.random()*4) + 's';
+      sparkleBox.appendChild(s);
+    }
+  }
+
+  // ---- Reveal each section as you scroll to it ----
+  const sectionObserver = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){ entry.target.classList.add('in'); sectionObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.scroll-reveal').forEach((el, i)=>{
+    el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    sectionObserver.observe(el);
+  });
   cover.addEventListener('click', openInvitation);
   cover.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openInvitation(); } });
 
@@ -333,6 +433,17 @@
     el('s', Math.floor(diff/1000)%60);
   }
   tick(); setInterval(tick,1000);
+
+  // ---- QR code, generated from wherever this page actually is live ----
+  // (shows a blank box until this is opened over http/https — see note below)
+  try{
+    new QRCode(document.getElementById("qrcode"), {
+      text: window.location.href,
+      width: 160, height: 160,
+      colorDark: "#0f3d2e", colorLight: "#fbf6ec",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch(e) { /* library didn't load (e.g. no internet) — box stays empty, nothing else breaks */ }
 
   // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
   const VENUE_QUERY = "Dubai, United Arab Emirates";
@@ -413,10 +524,7 @@
   function dragEnd(e, card){
     dragging = false;
     if(!moved && card){
-      const src = card.dataset.src;
-      const lb = document.getElementById('lightbox');
-      document.getElementById('lightboxImg').src = src;
-      lb.classList.add('open');
+      openLightbox(card.dataset.src);
       velocity = 0; // a tap, not a flick — don't send it spinning
     }
   }
@@ -448,8 +556,39 @@
       requestAnimationFrame(spinLoop);
     })();
   }
-  document.getElementById('lightboxClose').addEventListener('click', ()=>document.getElementById('lightbox').classList.remove('open'));
-  document.getElementById('lightbox').addEventListener('click', (e)=>{ if(e.target.id==='lightbox') e.currentTarget.classList.remove('open'); });
+  // ---- Lightbox slideshow: arrows, swipe, and keyboard ----
+  const photoSrcs = Array.from(cards).map(c=>c.dataset.src);
+  let lbIndex = 0;
+  const lightboxEl = document.getElementById('lightbox');
+  const lightboxImgEl = document.getElementById('lightboxImg');
+  function showLightboxPhoto(i){
+    lbIndex = (i + photoSrcs.length) % photoSrcs.length;
+    lightboxImgEl.src = photoSrcs[lbIndex];
+  }
+  function openLightbox(src){
+    const i = photoSrcs.indexOf(src);
+    showLightboxPhoto(i >= 0 ? i : 0);
+    lightboxEl.classList.add('open');
+  }
+  document.getElementById('lightboxPrev').addEventListener('click', (e)=>{ e.stopPropagation(); showLightboxPhoto(lbIndex-1); });
+  document.getElementById('lightboxNext').addEventListener('click', (e)=>{ e.stopPropagation(); showLightboxPhoto(lbIndex+1); });
+  document.getElementById('lightboxClose').addEventListener('click', ()=>lightboxEl.classList.remove('open'));
+  lightboxEl.addEventListener('click', (e)=>{ if(e.target.id==='lightbox') lightboxEl.classList.remove('open'); });
+  document.addEventListener('keydown', (e)=>{
+    if(!lightboxEl.classList.contains('open')) return;
+    if(e.key==='Escape') lightboxEl.classList.remove('open');
+    if(e.key==='ArrowLeft') showLightboxPhoto(lbIndex-1);
+    if(e.key==='ArrowRight') showLightboxPhoto(lbIndex+1);
+  });
+  // Swipe left/right on the image itself to move through the slideshow
+  let lbSwipeX = null;
+  lightboxImgEl.addEventListener('pointerdown', (e)=>{ lbSwipeX = e.clientX; });
+  lightboxImgEl.addEventListener('pointerup', (e)=>{
+    if(lbSwipeX === null) return;
+    const dx = e.clientX - lbSwipeX;
+    if(Math.abs(dx) > 40){ dx < 0 ? showLightboxPhoto(lbIndex+1) : showLightboxPhoto(lbIndex-1); }
+    lbSwipeX = null;
+  });
 
   // ---- Sound toggle ----
   const btn = document.getElementById('soundBtn');
