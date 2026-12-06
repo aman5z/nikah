@@ -117,6 +117,8 @@
   .card .ico{ color:var(--gold); flex-shrink:0; margin-top:.15rem; font-size:1.2rem; }
   .card h3{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.25rem; color:var(--emerald); }
   .card p{ font-size:.92rem; color:#52584f; margin-top:.2rem; line-height:1.55; }
+  .map-embed{ margin-top:1.1rem; border:1px solid var(--blush); border-radius:4px; overflow:hidden; background:var(--blush); }
+  .map-embed iframe{ display:block; width:100%; height:260px; border:0; }
   .card a.maplink{ color:var(--emerald); font-size:.85rem; display:inline-block; margin-top:.4rem; }
   .cal-actions{ display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
 
@@ -351,6 +353,7 @@
         <a class="maplink" id="mapLink" href="#" target="_blank" rel="noopener">View location →</a></div>
       </div>
     </div>
+    <div class="map-embed"><iframe id="mapFrame" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="cal-actions">
       <button class="btn solid" id="addCalGoogle">Add to Google Calendar</button>
       <button class="btn" id="addCalIcs">Download .ics</button>
@@ -545,6 +548,7 @@
 
   // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
   const VENUE_QUERY = "Dubai, United Arab Emirates";
+  document.getElementById('mapFrame').src = "https://maps.google.com/maps?q=" + encodeURIComponent(VENUE_QUERY) + "&output=embed";
   document.getElementById('mapLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE_QUERY);
 
   // ---- Add to calendar (edit NIKAH_START / NIKAH_END for the real time) ----
