@@ -157,8 +157,7 @@
 
   /* ---------- FALLING PETALS (brief celebration right after opening) ---------- */
   .petals{ position:fixed; inset:0; pointer-events:none; z-index:150; overflow:hidden; }
-  .petal{ position:absolute; top:-24px; width:16px; height:16px; opacity:.8; animation:fall linear forwards; }
-  .petal svg{ width:100%; height:100%; display:block; }
+  .petal{ position:absolute; top:-20px; width:9px; height:13px; border-radius:50% 0 50% 50%; background:var(--gold-soft); opacity:.75; animation:fall linear forwards; }
   @keyframes fall{ to{ transform:translateY(110vh) rotate(540deg); } }
 
   /* ---------- AMBIENT SPARKLES (continuous, subtle) ---------- */
@@ -212,7 +211,7 @@
 
   <!-- ============ BISMILLAH ============ -->
   <section class="section bismillah-sec scroll-reveal">
-    <div class="bismillah-ar"><span class="bw">بِسْمِ</span> <span class="bw">اللَّهِ</span> <span class="bw">الرَّحْمَٰنِ</span> <span class="bw">الرَّحِيمِ</span></div>
+    <div class="bismillah-ar" dir="rtl"><span class="bw">بِسْمِ</span> <span class="bw">اللَّهِ</span> <span class="bw">الرَّحْمَٰنِ</span> <span class="bw">الرَّحِيمِ</span></div>
     <p class="bismillah-en"><b>In the name of Allah</b><br>The Most Beneficent &amp; The Most Merciful</p>
   </section>
 
@@ -268,10 +267,6 @@
         <div><h3>Venue</h3><p id="venueText">Dubai (To be confirmed)</p>
         <a class="maplink" id="mapLink" href="#" target="_blank" rel="noopener">View location →</a></div>
       </div>
-      <div class="card">
-        <div class="ico">🍽️</div>
-        <div><h3>Walima (Reception)</h3><p>Date &amp; time: (To be confirmed)<br>Venue: Dubai (To be confirmed)</p></div>
-      </div>
     </div>
     <div class="cal-actions">
       <button class="btn solid" id="addCalGoogle">Add to Google Calendar</button>
@@ -322,13 +317,6 @@
     </div>
   </section>
 
-  <!-- ============ QR CODE ============ -->
-  <section class="section scroll-reveal">
-    <h2 class="title">Share this invitation</h2>
-    <p class="lede">Scan to open this page on another phone</p>
-    <div id="qrcode" style="display:inline-block; margin-top:1.6rem; padding:1rem; background:var(--ivory); border:1px solid var(--blush); border-radius:8px;"></div>
-  </section>
-
   <footer>Made with love by Aman &amp; Nasni</footer>
 
   <!-- ============ SOUND TOGGLE ============ -->
@@ -338,7 +326,6 @@
   </button>
   <div id="ytPlayer" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;"></div>
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
   // ---- Background music (streamed via YouTube's own embeddable player) ----
@@ -374,21 +361,16 @@
 
   // ---- Falling flower petals (a brief moment right after opening) ----
   const reduceMotionPref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FLOWER_SVG = '<svg viewBox="0 0 20 20"><g fill="currentColor"><ellipse cx="10" cy="4.5" rx="3" ry="5"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(72 10 10)"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(144 10 10)"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(216 10 10)"/><ellipse cx="10" cy="4.5" rx="3" ry="5" transform="rotate(288 10 10)"/><circle cx="10" cy="10" r="2" fill="#8a6a22"/></g></svg>';
   function fallPetals(){
     if(reduceMotionPref) return;
     const box = document.getElementById('petals');
-    for(let i=0;i<20;i++){
-      const p = document.createElement('div');
+    for(let i=0;i<22;i++){
+      const p = document.createElement('i');
       p.className = 'petal';
-      p.style.color = Math.random() > 0.5 ? 'var(--gold-soft)' : 'var(--gold)';
-      p.innerHTML = FLOWER_SVG;
       p.style.left = Math.random()*100 + 'vw';
-      const size = 12 + Math.random()*10;
-      p.style.width = size+'px'; p.style.height = size+'px';
       p.style.animationDuration = (6+Math.random()*6) + 's';
       p.style.animationDelay = (Math.random()*1.2) + 's';
-      p.style.opacity = 0.45 + Math.random()*0.4;
+      p.style.opacity = 0.35 + Math.random()*0.4;
       box.appendChild(p);
       setTimeout(()=>p.remove(), 14000);
     }
@@ -433,17 +415,6 @@
     el('s', Math.floor(diff/1000)%60);
   }
   tick(); setInterval(tick,1000);
-
-  // ---- QR code, generated from wherever this page actually is live ----
-  // (shows a blank box until this is opened over http/https — see note below)
-  try{
-    new QRCode(document.getElementById("qrcode"), {
-      text: window.location.href,
-      width: 160, height: 160,
-      colorDark: "#0f3d2e", colorLight: "#fbf6ec",
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  } catch(e) { /* library didn't load (e.g. no internet) — box stays empty, nothing else breaks */ }
 
   // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
   const VENUE_QUERY = "Dubai, United Arab Emirates";
