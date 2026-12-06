@@ -56,7 +56,7 @@
   .motif{ position:absolute; top:52%; left:50%; width:min(150vw,760px); height:auto; transform:translate(-50%,-50%); opacity:.1; animation:motifGlow 7s ease-in-out infinite; }
   @keyframes motifGlow{ 0%,100%{ opacity:.07; transform:translate(-50%,-50%) scale(1); } 50%{ opacity:.14; transform:translate(-50%,-50%) scale(1.015); } }
   @media (prefers-reduced-motion: reduce){ .motif{ animation:none; opacity:.1; } }
-  .hero-inner{ position:relative; z-index:2; text-align:center; }
+  .hero-inner{ position:relative; z-index:2; text-align:left; }
   .hero-inner .reveal{ opacity:0; transform:translateY(14px); }
   .hero-inner.ready .reveal{ animation:rise 1s cubic-bezier(.2,.7,.3,1) forwards; }
   .reveal.d1{animation-delay:.1s;} .reveal.d2{animation-delay:.5s;} .reveal.d3{animation-delay:.9s;} .reveal.d4{animation-delay:1.3s;} .reveal.d5{animation-delay:1.7s;} .reveal.d6{animation-delay:2.1s;}
