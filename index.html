@@ -143,6 +143,19 @@
   .bless .datestamp{ margin-top:.6rem; font-size:.95rem; color:#6b7369; letter-spacing:.08em; }
 
   /* ---------- RSVP ---------- */
+  .guest-hello{ display:none; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.5rem; color:var(--ivory); margin-bottom:.7rem; }
+  .guest-hello b{ color:var(--gold-soft); font-weight:600; }
+  .rsvp-form{ max-width:360px; margin:1.6rem auto 0; display:flex; flex-direction:column; gap:.8rem; text-align:left; }
+  .rsvp-form input[type=text],.rsvp-form input[type=tel]{ font:inherit; font-size:16px; padding:.85rem 1.1rem; border:1px solid rgba(15,61,46,.35); border-radius:14px; background:#fff; color:var(--ink); width:100%; }
+  .rsvp-form input:focus{ outline:2px solid var(--gold); border-color:var(--gold); }
+  .rsvp-choice{ display:flex; gap:.6rem; }
+  .rsvp-choice label{ flex:1; text-align:center; padding:.8rem .4rem; border:1px solid var(--emerald); border-radius:999px; color:var(--emerald); font-size:.88rem; cursor:pointer; }
+  .rsvp-choice input{ position:absolute; opacity:0; pointer-events:none; }
+  .rsvp-choice input:checked + span{ font-weight:500; }
+  .rsvp-choice label:has(input:checked){ background:var(--emerald); color:var(--ivory); }
+  .rsvp-form .btn{ width:100%; text-align:center; }
+  .rsvp-msg{ text-align:center; font-size:.95rem; min-height:1.4em; color:var(--emerald); }
+  .rsvp-or{ margin-top:1.6rem; font-size:.85rem; color:#6b706a; }
   .rsvp-actions{ display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:2.2rem; }
 
   /* ---------- FOOTER ---------- */
@@ -208,6 +221,7 @@
   <!-- ============ COVER ============ -->
   <div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap to open the invitation">
     <div class="cover-copy">
+      <div class="guest-hello" id="coverGuest" style="margin-bottom:.5rem"></div>
       <div class="kicker">You're invited to the Nikah of</div>
       <h1 class="names">Aman<span class="amp">&amp;</span>Nasni</h1>
       <div class="cover-tap">Tap to open ✦</div>
@@ -379,9 +393,19 @@
   <section class="section scroll-reveal">
     <h2 class="title">Kindly RSVP</h2>
     <p class="lede">Let us know if we can expect you.</p>
-    <div class="rsvp-actions">
-      <a class="btn solid" href="https://wa.me/971554084959?text=Assalamu%20alaikum%2C%20In%20Sha%20Allah%20I%20will%20attend%20the%20Nikah%20of%20Aman%20%26%20Nasni." target="_blank" rel="noopener">I WILL ATTEND</a>
-      <a class="btn" href="https://wa.me/971554084959?text=Assalamu%20alaikum%2C%20I%20am%20sorry%2C%20I%20will%20not%20be%20able%20to%20attend%20the%20Nikah%20of%20Aman%20%26%20Nasni." target="_blank" rel="noopener">UNABLE TO ATTEND</a>
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <input type="text" id="rsvpName" name="name" placeholder="Your name" autocomplete="name" maxlength="80" required>
+      <input type="tel" id="rsvpPhone" name="phone" placeholder="Phone number (with country code)" autocomplete="tel" inputmode="tel" maxlength="25" required>
+      <div class="rsvp-choice">
+        <label><input type="radio" name="attending" value="Attending" checked>I will attend</label>
+        <label><input type="radio" name="attending" value="Not attending">Unable to attend</label>
+      </div>
+      <button class="btn solid" type="submit" id="rsvpBtn">Send RSVP</button>
+      <div class="rsvp-msg" id="rsvpMsg" role="status"></div>
+    </form>
+    <p class="rsvp-or">Prefer WhatsApp?</p>
+    <div class="rsvp-actions" style="margin-top:.8rem">
+      <a class="btn" href="https://wa.me/971554084959?text=Assalamu%20alaikum%2C%20In%20Sha%20Allah%20I%20will%20attend%20the%20Nikah%20of%20Aman%20%26%20Nasni." target="_blank" rel="noopener">WhatsApp RSVP</a>
     </div>
   </section>
 
@@ -488,6 +512,36 @@
     el('s', Math.floor(diff/1000)%60);
   }
   tick(); setInterval(tick,1000);
+
+  // ---- Personalised greeting: ?to=Name ----
+  (function(){
+    const raw = new URLSearchParams(location.search).get('to');
+    const name = raw ? raw.trim().slice(0,40) : '';
+    if(!name) return;
+    const mk = () => { const d = document.createElement('div'); d.className='guest-hello'; d.style.display='block'; d.append('Dear '); const b=document.createElement('b'); b.textContent=name; d.append(b); return d; };
+    const c = document.getElementById('coverGuest');
+    if(c){ c.style.display='block'; c.append('Dear '); const b=document.createElement('b'); b.textContent=name; c.append(b); }
+    const hi = document.getElementById('heroInner'); if(hi) hi.prepend(mk());
+    const n = document.getElementById('rsvpName'); if(n) n.value = name;
+  })();
+
+  // ---- RSVP -> Google Sheet (paste your Apps Script web app URL below) ----
+  const RSVP_URL = "";
+  document.getElementById('rsvpForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById('rsvpMsg'), btn = document.getElementById('rsvpBtn');
+    const name = f.name.value.trim(), phone = f.phone.value.trim();
+    if(!name || !/^[+\d][\d\s()-]{6,}$/.test(phone)){ msg.textContent = 'Please enter your name and a valid phone number.'; return; }
+    if(!RSVP_URL){ msg.textContent = 'RSVP is not connected yet. Please use WhatsApp below.'; return; }
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try{
+      await fetch(RSVP_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ name, phone, attending: f.attending.value }) });
+      msg.textContent = 'JazakAllah khair! Your RSVP has been received.';
+      f.reset();
+    }catch(err){ msg.textContent = 'Could not send. Please try again or use WhatsApp.'; }
+    btn.disabled = false;
+  });
 
   // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
   const VENUE_QUERY = "Dubai, United Arab Emirates";
