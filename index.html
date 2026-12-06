@@ -56,13 +56,13 @@
   .motif{ position:absolute; top:52%; left:50%; width:min(150vw,760px); height:auto; transform:translate(-50%,-50%); opacity:.1; animation:motifGlow 7s ease-in-out infinite; }
   @keyframes motifGlow{ 0%,100%{ opacity:.07; transform:translate(-50%,-50%) scale(1); } 50%{ opacity:.14; transform:translate(-50%,-50%) scale(1.015); } }
   @media (prefers-reduced-motion: reduce){ .motif{ animation:none; opacity:.1; } }
-  .hero-inner{ position:relative; z-index:2; }
+  .hero-inner{ position:relative; z-index:2; text-align:center; }
   .hero-inner .reveal{ opacity:0; transform:translateY(14px); }
   .hero-inner.ready .reveal{ animation:rise 1s cubic-bezier(.2,.7,.3,1) forwards; }
   .reveal.d1{animation-delay:.1s;} .reveal.d2{animation-delay:.5s;} .reveal.d3{animation-delay:.9s;} .reveal.d4{animation-delay:1.3s;} .reveal.d5{animation-delay:1.7s;} .reveal.d6{animation-delay:2.1s;}
   @keyframes rise{ to{opacity:1; transform:translateY(0);} }
   .names{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(2.6rem,9vw,4.6rem); line-height:1.08; }
-  .ar-name{ display:block; font-weight:400; font-size:.55em; color:var(--gold-soft); line-height:1.5; margin-top:.1em; }
+  .ar-name{ display:inline-block; font-weight:400; font-size:.55em; color:var(--gold-soft); margin-inline-start:.6em; vertical-align:middle; }
   .amp{ display:block; font-style:italic; font-weight:400; color:var(--gold); font-size:.5em; margin:.15em 0; }
   .tagline{ margin-top:1.1rem; font-size:1.1rem; color:var(--blush); letter-spacing:.02em; }
   .datepill{ margin-top:1.6rem; display:inline-flex; gap:.6rem; align-items:center; border:1px solid rgba(201,162,75,.5); border-radius:999px; padding:.7rem 1.5rem; font-size:.95rem; color:var(--gold-soft); }
