@@ -345,7 +345,7 @@
       </div>
       <div class="card">
         <div class="ico">🕋</div>
-        <div><h3>Nikah</h3><p>(To be confirmed)</p></div>
+        <div><h3>Nikah</h3><p>After Isha prayer</p></div>
       </div>
       <div class="card">
         <div class="ico">📍</div>
@@ -552,8 +552,8 @@
   document.getElementById('mapLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE_QUERY);
 
   // ---- Add to calendar (edit NIKAH_START / NIKAH_END for the real time) ----
-  const NIKAH_START = new Date("2026-12-26T16:30:00+04:00"); // placeholder 4:30 PM Gulf time
-  const NIKAH_END   = new Date("2026-12-26T19:00:00+04:00");
+  const NIKAH_START = new Date("2026-12-26T19:00:00+04:00"); // approx. Isha in Dubai (after Isha prayer)
+  const NIKAH_END   = new Date("2026-12-26T21:30:00+04:00");
   function fmtUTC(d){ return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'; }
   document.getElementById('addCalGoogle').addEventListener('click', ()=>{
     const url = "https://www.google.com/calendar/render?action=TEMPLATE"
