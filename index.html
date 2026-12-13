@@ -564,10 +564,10 @@
     btn.disabled = false;
   });
 
-  // ---- Venue map link (edit VENUE_QUERY below once you know the venue) ----
-  const VENUE_QUERY = "Ajman, United Arab Emirates";
-  document.getElementById('mapFrame').src = "https://maps.google.com/maps?q=" + encodeURIComponent(VENUE_QUERY) + "&output=embed";
-  document.getElementById('mapLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE_QUERY);
+  // ---- Venue map link ----
+  const VENUE_QUERY = "Ramada Hotel & Suites by Wyndham, Ajman, United Arab Emirates";
+  document.getElementById('mapFrame').src = "https://maps.google.com/maps?q=25.3896576,55.4625836&z=17&output=embed";
+  document.getElementById('mapLink').href = "https://maps.app.goo.gl/dj888TcjdBWP7tQA9";
 
   // ---- Add to calendar (edit NIKAH_START / NIKAH_END for the real time) ----
   const NIKAH_START = new Date("2026-12-26T19:00:00+04:00"); // approx. Isha in Dubai (after Isha prayer)
@@ -762,6 +762,5 @@
     }, {passive:true});
   })();
 </script>
-<script src="https://aman5z.in/visitor-tracker.js" defer></script>
 </body>
 </html>
