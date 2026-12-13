@@ -36,11 +36,26 @@
     background-position:0 0, center;
     background-size:auto, cover;
     background-repeat:no-repeat, no-repeat;
+    overflow:hidden;
   }
+  .cover-blur, .cover-full{ position:absolute; inset:0; background-position:center; background-repeat:no-repeat; display:none; }
   @media (min-width:768px){
-    /* On wide/landscape screens a portrait photo gets cropped around its middle by default;
-       anchoring to the top keeps faces in frame instead. Phone view is untouched. */
-    .cover{ background-position:0 0, center top; }
+    /* On wide/laptop screens a portrait photo cropped to fill the frame loses the top or bottom.
+       Instead: a blurred, zoomed copy fills the edges, and the full, uncropped photo sits centered on top.
+       Phone view (the default above) is untouched. */
+    .cover{ background-image:none; }
+    .cover-blur{
+      display:block; z-index:0;
+      background-image:url('photos/photo-2.jpg?v=2');
+      background-size:cover;
+      filter:blur(45px) brightness(.55);
+      transform:scale(1.2);
+    }
+    .cover-full{
+      display:block; z-index:1;
+      background-image:linear-gradient(180deg, rgba(10,42,32,.1) 0%, rgba(10,42,32,.72) 85%, var(--emerald-deep) 100%), url('photos/photo-2.jpg?v=2');
+      background-size:auto, contain;
+    }
   }
   .cover.cover-out{ opacity:0; visibility:hidden; pointer-events:none; }
   .cover-copy{ position:relative; z-index:2; color:var(--ivory); text-align:center; padding:2.4rem 1.5rem calc(3.2rem + env(safe-area-inset-bottom,0px)); width:100%; }
@@ -240,6 +255,8 @@
 
   <!-- ============ COVER ============ -->
   <div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap to open the invitation">
+    <div class="cover-blur" aria-hidden="true"></div>
+    <div class="cover-full" aria-hidden="true"></div>
     <div class="cover-copy">
       <div class="guest-hello" id="coverGuest" style="margin-bottom:.5rem"></div>
       <div class="kicker">You're invited to the Nikah of</div>
@@ -374,7 +391,7 @@
     <div class="map-embed" hidden><iframe id="mapFrame" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="cal-actions">
       <button class="btn solid" id="addCalGoogle">Add to Google Calendar</button>
-      <button class="btn" id="addCalIcs">Download .ics</button>
+      <button class="btn" id="addCalIcs" hidden style="display:none !important">Download .ics</button>
     </div>
   </section>
 
