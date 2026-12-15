@@ -544,8 +544,9 @@
     sectionObserver.observe(el);
   });
 
-  // ---- Countdown to 26 Dec 2026, Gulf Standard Time ----
-  const target = new Date("2026-12-26T00:00:00+04:00").getTime();
+// ---- Countdown to 26 Dec 2026, 6:00 PM Gulf Standard Time ----
+const target = new Date("2026-12-26T18:00:00+04:00").getTime();
+  
   function tick(){
     const diff = target - Date.now();
     const el=(id,v)=>document.getElementById(id).textContent=String(Math.max(v,0)).padStart(2,'0');
@@ -593,8 +594,8 @@
   document.getElementById('mapLink').href = "https://maps.app.goo.gl/dj888TcjdBWP7tQA9";
 
   // ---- Add to calendar (edit NIKAH_START / NIKAH_END for the real time) ----
-  const NIKAH_START = new Date("2026-12-26T19:00:00+04:00"); // approx. Isha in Dubai (after Isha prayer)
-  const NIKAH_END   = new Date("2026-12-26T21:30:00+04:00");
+const NIKAH_START = new Date("2026-12-26T18:00:00+04:00");
+const NIKAH_END   = new Date("2026-12-26T20:30:00+04:00");
   function fmtUTC(d){ return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'; }
   document.getElementById('addCalGoogle').addEventListener('click', ()=>{
     const url = "https://www.google.com/calendar/render?action=TEMPLATE"
