@@ -266,7 +266,7 @@
     <div class="cover-copy">
       <div class="guest-hello" id="coverGuest" style="margin-bottom:.5rem"></div>
       <div class="kicker">You're invited to the Nikah of</div>
-      <h1 class="names">Aman<span class="amp">&amp;</span>Nasni</h1>
+      <h1 class="names"><span id="coverNameA">Aman</span><span class="amp">&amp;</span><span id="coverNameB">Nasni</span></h1>
       <div class="cover-tap">Tap to open ✦</div>
     </div>
   </div>
@@ -327,7 +327,7 @@
       <path d="M264 214 v-16 q14 -16 28 0 v16"/>
     </svg>
     <div class="hero-inner" id="heroInner">
-      <h1 class="names reveal d1">Aman Faizal<span class="amp">&amp;</span>Nasni Nazar</h1>
+      <h1 class="names reveal d1"><span id="heroNameA">Aman Faizal</span><span class="amp">&amp;</span><span id="heroNameB">Nasni Nazar</span></h1>
       <p class="tagline reveal d2">are getting married</p>
       <div class="datepill reveal d3"><b>26 December 2026</b></div>
       <div class="scrolldown-label reveal d4">SCROLL TO DISCOVER</div>
@@ -346,12 +346,12 @@
     <h2 class="title">We invite you</h2>
     <p class="lede invite-lede">We cordially invite your esteemed presence with family for our Nikah</p>
     <div class="couple-row">
-      <div class="couple-card">
+      <div class="couple-card" id="coupleCardA">
         <h3>Aman Faizal</h3>
         <p>S/O Mr. &amp; Mrs. Faizal P Ummer</p>
       </div>
       <div class="couple-amp">&amp;</div>
-      <div class="couple-card">
+      <div class="couple-card" id="coupleCardB">
         <h3>Nasni Nazar</h3>
         <p>D/O Mr. &amp; Mrs. Nazar Abdul Aziz</p>
       </div>
@@ -429,7 +429,7 @@
   <section class="section bless scroll-reveal">
     <h2 class="title">Bless us</h2>
     <p class="lede">Your presence is truly the best gift we could ask for.</p>
-    <div class="names">Aman <span class="amp" style="display:inline;">&amp;</span> Nasni</div>
+    <div class="names"><span id="blessNameA">Aman</span> <span class="amp" style="display:inline;">&amp;</span> <span id="blessNameB">Nasni</span></div>
     <div class="datestamp">26 · 12 · 2026</div>
   </section>
 
@@ -783,6 +783,32 @@
       const side = Math.random()<.5 ? .12 : .88;
       spawn(innerWidth*(side+(Math.random()*.1-.05)), innerHeight*(.3+Math.random()*.5), false);
     }, {passive:true});
+  })();
+
+  // ---- Bride-first name order: ?for=nasni swaps every name pair on the page ----
+  // Share https://aman5z.in/nikah/           -> groom's side, Aman shown first (default)
+  // Share https://aman5z.in/nikah/?for=nasni -> bride's side, Nasni shown first
+  // Combine with ?to=Name as usual, e.g. https://aman5z.in/nikah/?for=nasni&to=Guest+Name
+  (function(){
+    const forParam = (new URLSearchParams(location.search).get('for') || '').trim().toLowerCase();
+    if(forParam !== 'nasni' && forParam !== 'bride') return;
+
+    const swapText = (idA, idB) => {
+      const a = document.getElementById(idA), b = document.getElementById(idB);
+      if(!a || !b) return;
+      const t = a.textContent; a.textContent = b.textContent; b.textContent = t;
+    };
+    const swapHTML = (idA, idB) => {
+      const a = document.getElementById(idA), b = document.getElementById(idB);
+      if(!a || !b) return;
+      const t = a.innerHTML; a.innerHTML = b.innerHTML; b.innerHTML = t;
+    };
+
+    swapText('coverNameA', 'coverNameB');
+    swapText('heroNameA', 'heroNameB');
+    swapHTML('coupleCardA', 'coupleCardB');
+    swapText('blessNameA', 'blessNameB');
+    document.title = document.title.replace('Aman & Nasni', 'Nasni & Aman');
   })();
 </script>
 </body>
